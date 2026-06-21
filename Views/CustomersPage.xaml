@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NurseryPOS.Views.CustomersPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:NurseryPOS.Models"
+    Background="{StaticResource NurserySurfaceBrush}"
+    Foreground="{StaticResource NurseryTextBrush}">
+
+    <Grid Padding="28,24" ColumnSpacing="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="360" />
+            <ColumnDefinition Width="360" MaxWidth="400" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" RowSpacing="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Spacing="4">
+                <TextBlock Text="Customers" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="Keep track of regular buyers" Style="{StaticResource CaptionStyle}" />
+            </StackPanel>
+
+            <TextBox
+                Grid.Row="1"
+                Style="{StaticResource SearchBoxStyle}"
+                PlaceholderText="Search by name, phone or email..."
+                Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Border Grid.Row="2" Style="{StaticResource NurseryCardStyle}" Padding="0">
+                <ListView
+                    ItemsSource="{x:Bind ViewModel.FilteredCustomers, Mode=OneWay}"
+                    SelectedItem="{x:Bind ViewModel.SelectedCustomer, Mode=TwoWay}"
+                    SelectionMode="Single"
+                    Padding="8">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Customer">
+                            <Grid ColumnSpacing="14" Padding="12,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Background="{StaticResource NurserySurfaceAltBrush}" CornerRadius="20" Width="40" Height="40">
+                                    <FontIcon Glyph="&#xE779;" Foreground="{StaticResource NurseryPrimaryMidBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" Foreground="{StaticResource NurseryTextBrush}" />
+                                    <TextBlock Text="{x:Bind Phone}" Style="{StaticResource CaptionStyle}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+        </Grid>
+
+        <Border Grid.Column="1" Style="{StaticResource NurseryCardStyle}">
+            <StackPanel Spacing="14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Customer details" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="Add or edit customer info" Style="{StaticResource CaptionStyle}" />
+                </StackPanel>
+
+                <TextBox Header="Name" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditName, Mode=TwoWay}" />
+                <TextBox Header="Phone" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditPhone, Mode=TwoWay}" InputScope="TelephoneNumber" />
+                <TextBox Header="Email" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditEmail, Mode=TwoWay}" InputScope="EmailNameOrAddress" />
+                <TextBox Header="Notes" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditNotes, Mode=TwoWay}" TextWrapping="Wrap" MinHeight="80" />
+
+                <Border Style="{StaticResource ErrorBannerStyle}" Visibility="{x:Bind ViewModel.ErrorMessage, Mode=OneWay, Converter={StaticResource StringNotEmptyToVisibility}}">
+                    <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource NurseryErrorBrush}" />
+                </Border>
+                <Border Style="{StaticResource SuccessBannerStyle}" Visibility="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource StringNotEmptyToVisibility}}">
+                    <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource NurseryPrimaryMidBrush}" />
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="New" Style="{StaticResource SecondaryButtonStyle}" Command="{x:Bind ViewModel.NewCustomerCommand}" />
+                    <Button Content="Save" Style="{StaticResource PrimaryButtonStyle}" Command="{x:Bind ViewModel.SaveCommand}" />
+                </StackPanel>
+                <Button Content="Delete customer" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Command="{x:Bind ViewModel.DeleteCommand}" />
+            </StackPanel>
+        </Border>
+
+        <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2" />
+    </Grid>
+</Page>

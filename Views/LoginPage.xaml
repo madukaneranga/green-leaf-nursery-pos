@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NurseryPOS.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource NurserySurfaceBrush}"
+    Foreground="{StaticResource NurseryTextBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.1*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Brand panel -->
+        <Grid Grid.Column="0" Background="{StaticResource NurseryPrimaryBrush}">
+            <StackPanel VerticalAlignment="Center" Margin="48" Spacing="20">
+                <Border
+                    Width="72"
+                    Height="72"
+                    Background="{StaticResource NurseryPrimaryLightBrush}"
+                    CornerRadius="20">
+                    <FontIcon Glyph="&#xE8B7;" FontSize="36" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Green Leaf Nursery" FontSize="36" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="Simple, fast point of sale for your plant shop." FontSize="16" Foreground="#D8F3DC" TextWrapping="Wrap" MaxWidth="360" />
+                </StackPanel>
+                <StackPanel Spacing="10" Margin="0,16,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xE73E;" Foreground="{StaticResource NurseryAccentBrush}" />
+                        <TextBlock Text="Checkout, inventory &amp; customers" Foreground="#B7E4C7" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xE73E;" Foreground="{StaticResource NurseryAccentBrush}" />
+                        <TextBlock Text="Daily sales reports" Foreground="#B7E4C7" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xE73E;" Foreground="{StaticResource NurseryAccentBrush}" />
+                        <TextBlock Text="Staff &amp; admin roles" Foreground="#B7E4C7" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Sign in -->
+        <Grid Grid.Column="1" Background="{StaticResource NurserySurfaceBrush}">
+            <Border
+                Width="400"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Style="{StaticResource NurseryCardStyle}">
+                <StackPanel Spacing="18">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Welcome back" Style="{StaticResource PageTitleStyle}" FontSize="26" />
+                        <TextBlock Text="Sign in to start your shift" Style="{StaticResource CaptionStyle}" />
+                    </StackPanel>
+
+                    <TextBox
+                        Style="{StaticResource NurseryInputStyle}"
+                        Header="Email"
+                        PlaceholderText="you@nursery.com"
+                        Text="{x:Bind ViewModel.Email, Mode=TwoWay}"
+                        InputScope="EmailNameOrAddress" />
+                    <PasswordBox
+                        x:Name="PasswordBox"
+                        Style="{StaticResource NurseryPasswordBoxStyle}"
+                        Header="Password"
+                        PlaceholderText="Enter password"
+                        PasswordChanged="PasswordBox_PasswordChanged" />
+
+                    <Border Style="{StaticResource ErrorBannerStyle}" Visibility="{x:Bind ViewModel.ErrorMessage, Mode=OneWay, Converter={StaticResource StringNotEmptyToVisibility}}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE783;" Foreground="{StaticResource NurseryErrorBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource NurseryErrorBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Button
+                        Content="Sign In"
+                        HorizontalAlignment="Stretch"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{x:Bind ViewModel.LoginCommand}"
+                        IsEnabled="{x:Bind ViewModel.IsBusy, Mode=OneWay, Converter={StaticResource InverseBool}}" />
+
+                    <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="32" Height="32" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

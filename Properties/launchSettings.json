@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NurseryPOS (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "NurseryPOS (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

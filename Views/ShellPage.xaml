@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NurseryPOS.Views.ShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource NurserySurfaceBrush}"
+    Foreground="{StaticResource NurseryTextBrush}">
+
+    <NavigationView
+        x:Name="NavView"
+        IsBackButtonVisible="Collapsed"
+        IsSettingsVisible="False"
+        PaneDisplayMode="Left"
+        OpenPaneLength="248"
+        SelectionChanged="NavView_SelectionChanged">
+
+        <NavigationView.Resources>
+            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#1B4332" />
+            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#1B4332" />
+            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#D8F3DC" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPointerOver" Color="White" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPressed" Color="White" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="White" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#2D6A4F" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#40916C" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#40916C" />
+            <SolidColorBrush x:Key="NavigationViewItemIconForeground" Color="#B7E4C7" />
+            <SolidColorBrush x:Key="NavigationViewItemIconForegroundPointerOver" Color="White" />
+            <SolidColorBrush x:Key="NavigationViewItemIconForegroundSelected" Color="White" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#74C69D" />
+        </NavigationView.Resources>
+
+        <NavigationView.PaneHeader>
+            <StackPanel Margin="16,12,16,8" Spacing="2">
+                <TextBlock Text="Green Leaf" FontSize="20" FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="Nursery POS" FontSize="13" Foreground="#B7E4C7" />
+                <TextBlock x:Name="VersionText" FontSize="11" Foreground="#74C69D" />
+            </StackPanel>
+        </NavigationView.PaneHeader>
+
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Checkout" Tag="pos" Icon="Shop" />
+            <NavigationViewItem Content="Customers" Tag="customers" Icon="Contact" />
+            <NavigationViewItem Content="Reports" Tag="reports" Icon="Document" />
+            <NavigationViewItemSeparator x:Name="AdminSeparator" />
+            <NavigationViewItem x:Name="ProductsNav" Content="Products" Tag="products" Icon="AllApps" />
+            <NavigationViewItem x:Name="InventoryNav" Content="Inventory" Tag="inventory" Icon="Library" />
+        </NavigationView.MenuItems>
+
+        <NavigationView.FooterMenuItems>
+            <NavigationViewItem x:Name="UserItem" IsEnabled="False" Icon="ContactInfo" />
+            <NavigationViewItem Content="Sign Out" Tag="logout" Icon="Clear" />
+        </NavigationView.FooterMenuItems>
+
+        <Frame x:Name="ContentFrame" Background="Transparent" />
+    </NavigationView>
+</Page>
+

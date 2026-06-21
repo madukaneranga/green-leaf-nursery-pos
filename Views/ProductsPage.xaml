@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NurseryPOS.Views.ProductsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:NurseryPOS.Models"
+    Background="{StaticResource NurserySurfaceBrush}"
+    Foreground="{StaticResource NurseryTextBrush}">
+
+    <Grid Padding="28,24" ColumnSpacing="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="360" />
+            <ColumnDefinition Width="360" MaxWidth="400" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" RowSpacing="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Spacing="4">
+                <TextBlock Text="Products" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="Manage your plant catalog" Style="{StaticResource CaptionStyle}" />
+            </StackPanel>
+
+            <TextBox
+                Grid.Row="1"
+                Style="{StaticResource SearchBoxStyle}"
+                PlaceholderText="Search products..."
+                Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Border Grid.Row="2" Style="{StaticResource NurseryCardStyle}" Padding="0">
+                <ListView
+                    ItemsSource="{x:Bind ViewModel.FilteredProducts, Mode=OneWay}"
+                    SelectedItem="{x:Bind ViewModel.SelectedProduct, Mode=TwoWay}"
+                    SelectionMode="Single"
+                    Padding="8">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Product">
+                            <Grid ColumnSpacing="16" Padding="12,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Background="{StaticResource NurserySurfaceAltBrush}" CornerRadius="8" Width="36" Height="36">
+                                    <FontIcon Glyph="&#xE8B7;" Foreground="{StaticResource NurseryPrimaryMidBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" Foreground="{StaticResource NurseryTextBrush}" />
+                                    <TextBlock Text="{x:Bind Category}" Style="{StaticResource CaptionStyle}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{x:Bind Price, Converter={StaticResource DecimalConverter}}" FontWeight="SemiBold" Foreground="{StaticResource NurseryPrimaryMidBrush}" />
+                                <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="{x:Bind StockQuantity}" Foreground="{x:Bind Converter={StaticResource StockBrushConverter}}" FontWeight="SemiBold" MinWidth="32" TextAlignment="Right" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+        </Grid>
+
+        <Border Grid.Column="1" Style="{StaticResource NurseryCardStyle}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Product details" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="Create or update catalog items" Style="{StaticResource CaptionStyle}" />
+                    </StackPanel>
+
+                    <TextBox Header="Name" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditName, Mode=TwoWay}" PlaceholderText="Monstera Deliciosa" />
+                    <TextBox Header="Category" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditCategory, Mode=TwoWay}" PlaceholderText="Plants" />
+                    <TextBox Header="SKU" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditSku, Mode=TwoWay}" PlaceholderText="PLT-001" />
+                    <TextBox Header="Price (LKR)" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditPriceText, Mode=TwoWay}" InputScope="Number" PlaceholderText="0.00" />
+                    <TextBox Header="Stock quantity" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditStockText, Mode=TwoWay}" InputScope="Number" PlaceholderText="0" />
+                    <TextBox Header="Low stock alert at" Style="{StaticResource NurseryInputStyle}" Text="{x:Bind ViewModel.EditLowStockThresholdText, Mode=TwoWay}" InputScope="Number" PlaceholderText="5" />
+                    <ToggleSwitch Header="Active in checkout" IsOn="{x:Bind ViewModel.EditIsActive, Mode=TwoWay}" />
+
+                    <Border Style="{StaticResource ErrorBannerStyle}" Visibility="{x:Bind ViewModel.ErrorMessage, Mode=OneWay, Converter={StaticResource StringNotEmptyToVisibility}}">
+                        <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource NurseryErrorBrush}" />
+                    </Border>
+                    <Border Style="{StaticResource SuccessBannerStyle}" Visibility="{x:Bind ViewModel.StatusMessage, Mode=OneWay, Converter={StaticResource StringNotEmptyToVisibility}}">
+                        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource NurseryPrimaryMidBrush}" />
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="New" Style="{StaticResource SecondaryButtonStyle}" Command="{x:Bind ViewModel.NewProductCommand}" />
+                        <Button Content="Save" Style="{StaticResource PrimaryButtonStyle}" Command="{x:Bind ViewModel.SaveCommand}" />
+                    </StackPanel>
+                    <Button Content="Delete product" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Command="{x:Bind ViewModel.DeleteCommand}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2" />
+    </Grid>
+</Page>
