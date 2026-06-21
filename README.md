@@ -88,4 +88,4 @@ POS1/
 
 ## License
 
-Private / unlicensed — add a license file if you plan to open-source or distribute this project.
+Private
